@@ -12,5 +12,11 @@ fn main() {
     let bad = geometry_simplify::collapse_edge(m, 1, 1);
     assert(!bad.ok && bad.rc == 1);
     assert(geometry_simplify::simplify_diagnostic(bad.rc) == "invalid_collapse_edge_vertices");
+
+    var empty_m = geometry_simplify::SimpleMesh { vert_count: 5, face_count: 0, .. };
+    let b2 = geometry_simplify::collapse_edge(empty_m, 0, 1);
+    assert(!b2.ok && b2.rc == 2);
+    assert(geometry_simplify::simplify_diagnostic(0) == "ok");
+    assert(geometry_simplify::simplify_diagnostic(2) == "empty_mesh");
     print("E2E OK");
 }
