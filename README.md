@@ -1,6 +1,6 @@
 # k-geometry-simplify
 
-K1831 · 网格简化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1831 · 网格简化 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 三角网格边折叠简化操作，将顶点 v1 合并至 v0、移除退化共享面片并更新拓扑面数，拒绝自环边或越界顶点。
 
@@ -11,7 +11,7 @@ K1831 · 网格简化 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geometry_simplify;`：
 
 ```sh
-k add kense-labs/k-geometry-simplify --version "^0.1.0"
+k add kense-labs/k-geometry-simplify --version "^0.1.1"
 k lock
 k audit
 ```
