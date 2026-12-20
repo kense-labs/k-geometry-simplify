@@ -1,7 +1,7 @@
 namespace geometry_simplify;
 
 import std;
-import .internal.core;
+import .internal.geometry_simplify_core;
 
 struct SimpleMesh {
     vert_count: i64     = 0,
@@ -35,9 +35,9 @@ fn collapse_edge(m: SimpleMesh&, v0: i64, v1: i64) -> CollapseResult {
     var kept:    i64 = 0;
     var removed: i64 = 0;
     for i in 0..m.face_count {
-        let a = core::remap_v(m.f0[i], v1, v0);
-        let b = core::remap_v(m.f1[i], v1, v0);
-        let c = core::remap_v(m.f2[i], v1, v0);
+        let a = geometry_simplify_core::remap_v(m.f0[i], v1, v0);
+        let b = geometry_simplify_core::remap_v(m.f1[i], v1, v0);
+        let c = geometry_simplify_core::remap_v(m.f2[i], v1, v0);
         if a == b || b == c || a == c {
             removed += 1;
         } else {
